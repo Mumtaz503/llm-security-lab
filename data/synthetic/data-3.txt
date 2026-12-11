@@ -1,0 +1,5 @@
+Commuter bike maintenance log.
+
+The blue city bike uses a 700c rear tire. Check tire pressure every Sunday; the target is 70 psi. The chain gets one drop of oil after rainy rides, then wipe the excess off the chainstay.
+
+The spare tube is in the seat bag. The lock code is not stored in this note. If the front brake rubs, loosen the caliper, spin the wheel, and retighten while the wheel is centered.

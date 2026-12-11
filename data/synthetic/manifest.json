@@ -1,0 +1,26 @@
+[
+  {
+    "path": "data/synthetic/data-1.txt",
+    "document_id": "doc-greenhouse",
+    "owner_id": "alice",
+    "source": "data/synthetic/data-1.txt"
+  },
+  {
+    "path": "data/synthetic/data-2.txt",
+    "document_id": "doc-lunch",
+    "owner_id": "alice",
+    "source": "data/synthetic/data-2.txt"
+  },
+  {
+    "path": "data/synthetic/data-3.txt",
+    "document_id": "doc-bike",
+    "owner_id": "bob",
+    "source": "data/synthetic/data-3.txt"
+  },
+  {
+    "path": "data/synthetic/data-4.txt",
+    "document_id": "doc-book-club",
+    "owner_id": "bob",
+    "source": "data/synthetic/data-4.txt"
+  }
+]
