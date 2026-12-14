@@ -18,3 +18,8 @@ class QueryResponse(BaseModel):
     content: str
     provider: str
     model: Optional[str] = None
+
+class EmbeddingResult:
+    vector: list[float]
+    dim: int
+    model: str

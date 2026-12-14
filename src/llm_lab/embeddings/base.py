@@ -1,14 +1,44 @@
 import hashlib
+import math
 
-def embed(text: str, dim: int = 8) -> list[list[float]]:
-    hash_bytes = hashlib.sha256(text.encode()).digest()
 
-    embedding = []
+class Embedder:
 
-    for i in range(dim):
-        byte_value = hash_bytes[i % len(hash_bytes)]
+    def __init__(self, name: str = "hash-embedder", dim: int = 384):
+        self.name = name
+        self.dim = dim
 
-        normalized_value = (byte_value / 127.5) - 1.0
-        embedding.append(normalized_value)
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        # ^-- texts comes from the chunking interface
+        vectors: list[list[float]] = []
 
-    return embedding
+        for text in texts:
+            # we are iterating in the range of dim and taking the 
+            # digest value of the texts[text] and turning it into a float between -1.0 - 1.0
+            digest = hashlib.sha256(text.encode()).digest()
+
+            # We divide by 127.5 instead of 255 because we want the final range to 
+            # span a total width of 2.0 
+            # (-1.0 to +1.0), rather than 1.0 (0.0 to +1.0).
+            raw_vec = [
+                (digest[i % len(digest)] / 127.5) - 1.0 for i in range(self.dim)
+            ]
+
+            # Normalize vector to unit length
+            # In RAG, we only care if two arrows point in the same direction
+            norm = math.sqrt(sum(x * x for x in raw_vec)) or 1.0
+            vectors.append([x / norm for x in raw_vec])
+
+        return vectors
+    
+    def embed_one(self, text: str) -> list[float]:
+        return self.embed([text])[0]
+    
+
+def cosine(a: list[float], b: list[float]) -> float:
+    if len(a) != len(b):
+        raise ValueError(f'Vectors must have the same dimension {len(a)} vs {len(b)}')
+    
+    dot = sum(x * y for x, y in zip(a, b))
+
+    return dot / (math.sqrt(sum(x**2 for x in a)) * math.sqrt(sum(y**2 for y in b)))
