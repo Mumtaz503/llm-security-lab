@@ -7,6 +7,21 @@ class Embedder:
     def __init__(self, name: str = "hash-embedder", dim: int = 384):
         self.name = name
         self.dim = dim
+        
+# class SentenceTransformerEmbedder(Embedder):
+#     def __init__(self, model_name: str = "all-MiniLM-L6-v2"):
+#         self.model = SentenceTransformer(model_name)
+#         # Ask the model itself what its fixed dimension is!
+#         dim = self.model.get_sentence_embedding_dimension()
+#         super().__init__(name=model_name, dim=dim)
+#   ^-- this is how we set our dim for real AI models
+#
+# `dim` (dimension) is the fixed length of the float vector produced for every text
+# chunk, regardless of the input text's word or character count. In production, `dim`
+# is dictated by the chosen embedding model's architecture (e.g., 384 for MiniLM,
+# 1536 for OpenAI text-embedding-3-small) and must remain identical across both
+# document indexing and query embedding so vectors can be compared directly. For
+# MockEmbeddings, a small value like 8 or 16 is sufficient to keep tests fast.
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         # ^-- texts comes from the chunking interface
